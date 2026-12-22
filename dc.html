@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>DC — cine y cómics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Oswald:wght@400;500&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --void: #08070a;
+      --cream: #f3ead8;
+      --soft: #d9cbb3;
+      --frost: #b7c3ce;
+      --amber: #e2b56a;
+      --line: rgba(226, 181, 106, 0.22);
+      --display: "Cormorant Garamond", "Times New Roman", serif;
+      --title: "Oswald", "Arial Narrow", sans-serif;
+      --sans: "Source Sans 3", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { overflow-x: clip; }
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: clip;
+      background: radial-gradient(1000px 520px at 40% -10%, rgba(226, 181, 106, 0.1), transparent 55%), var(--void);
+      color: var(--cream);
+      font-family: var(--sans);
+      line-height: 1.45;
+    }
+    :focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
+    .wrap { width: min(980px, 100%); margin: 0 auto; padding: max(20px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(56px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
+    a.back { color: var(--amber); text-decoration: none; }
+    h1 { margin-top: 12px; font-family: var(--display); font-size: clamp(2.3rem, 5vw, 4rem); font-weight: 600; line-height: 0.92; }
+    h1 em { font-style: italic; color: var(--amber); font-weight: 500; }
+    .lead { margin-top: 12px; max-width: 68ch; color: var(--soft); }
+    .medium { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+    .medium button {
+      min-height: 44px;
+      font-family: var(--title);
+      letter-spacing: 0.04em;
+      color: var(--frost);
+      background: transparent;
+      border: 1px solid rgba(243, 234, 216, 0.16);
+      padding: 8px 14px;
+      cursor: pointer;
+    }
+    .medium button[aria-pressed="true"] { color: #08070a; background: var(--amber); border-color: var(--amber); }
+    .panel { margin-top: 18px; padding: 22px; border: 1px solid var(--line); background: #121014; }
+    @media (max-width: 40em) {
+      .panel { padding: 16px; }
+    }
+    .panel[hidden] { display: none; }
+    .panel h2 { font-family: var(--display); font-size: 1.8rem; font-weight: 600; }
+    .panel p { margin-top: 8px; color: var(--soft); max-width: 68ch; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="index.html">Universos</a>
+    <h1>DC</h1>
+    <p class="lead">Este universo se abre en el mapa de cine. El botón cambia al mapa de cómics.</p>
+    <div class="medium" role="group" aria-label="Cine o cómics">
+      <button type="button" id="to-cine" aria-pressed="true">Cine</button>
+      <button type="button" id="to-comics" aria-pressed="false">Cómics</button>
+    </div>
+    <section class="panel" id="cine-panel">
+      <h2>Mapa de cine</h2>
+      <p>El mapa de películas y series de DC todavía no está trazado. Cuando se abra, ocupará este lugar, con el año en vertical y los universos en horizontal.</p>
+    </section>
+    <section class="panel" id="comics-panel" hidden>
+      <h2>Mapa de cómics</h2>
+      <p>El mapa de cómics de DC todavía no está trazado. JLA/Avengers, desde Marvel, llega a este universo.</p>
+    </section>
+  </div>
+  <script>
+    const cineBtn = document.getElementById("to-cine");
+    const comicsBtn = document.getElementById("to-comics");
+    function setMedium(comics) {
+      cineBtn.setAttribute("aria-pressed", comics ? "false" : "true");
+      comicsBtn.setAttribute("aria-pressed", comics ? "true" : "false");
+      document.getElementById("cine-panel").hidden = comics;
+      document.getElementById("comics-panel").hidden = !comics;
+    }
+    cineBtn.addEventListener("click", () => setMedium(false));
+    comicsBtn.addEventListener("click", () => setMedium(true));
+  </script>
+</body>
+</html>

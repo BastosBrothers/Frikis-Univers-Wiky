@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Marvel Cine — películas y series</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Oswald:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --void: #08070a;
+      --booth: #121014;
+      --cell: #161218;
+      --amber: #e2b56a;
+      --amber-dim: #9a7540;
+      --ember: #c4332a;
+      --cream: #f3ead8;
+      --cream-soft: #d9cbb3;
+      --frost: #b7c3ce;
+      --line: rgba(226, 181, 106, 0.22);
+      --glow: rgba(226, 181, 106, 0.12);
+      --sans: "Source Sans 3", system-ui, sans-serif;
+      --display: "Cormorant Garamond", "Times New Roman", serif;
+      --title: "Oswald", "Arial Narrow", sans-serif;
+      --u616: #e2b56a;
+      --u828: #7eb6c9;
+      --u10005: #d4c15a;
+      --u96283: #d2654a;
+      --u120703: #6f8fd4;
+      --uverso: #c084b8;
+      --utva: #9ad0b0;
+      --u86445: #e0a36a;
+      --ublade: #c45c6a;
+      --uddfox: #b07ad6;
+      --uhulk03: #6fbf73;
+      --ufffox: #5aa7d6;
+      --uff2015: #8aa0b8;
+      --ughost: #e07a3d;
+      --u688: #d46aa0;
+      --uhoward: #c9b27a;
+      --upunisher89: #a89080;
+      --ucap90: #7f9bb3;
+      --upunisher04: #c4a484;
+      --umanthing: #7d9a6a;
+      --upunisher08: #b08978;
+      --ubighero: #6eb7c9;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; overflow-x: clip; }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: clip;
+      background:
+        radial-gradient(1200px 600px at 50% -10%, rgba(226, 181, 106, 0.11), transparent 55%),
+        radial-gradient(800px 500px at 110% 30%, rgba(196, 51, 42, 0.08), transparent 50%),
+        var(--void);
+      color: var(--cream);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.45;
+      text-rendering: optimizeLegibility;
+    }
+
+    ::selection { background: var(--amber); color: var(--void); }
+
+    :focus-visible {
+      outline: 2px solid var(--cream);
+      outline-offset: 3px;
+    }
+
+    ::-webkit-scrollbar { height: 10px; width: 10px; }
+    ::-webkit-scrollbar-thumb { background: #3a3024; }
+    ::-webkit-scrollbar-track { background: #100e12; }
+
+    .grain {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      opacity: 0.06;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .wrap {
+      width: min(1480px, 100%);
+      margin: 0 auto;
+      padding: max(20px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(64px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+    }
+
+    header.hero {
+      padding: 12px 4px 22px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    h1 {
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: clamp(2.2rem, 4.6vw, 3.6rem);
+      line-height: 0.92;
+      letter-spacing: -0.02em;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--amber);
+      font-weight: 500;
+    }
+
+    .hero-copy {
+      margin-top: 14px;
+      max-width: 68ch;
+      color: var(--cream-soft);
+    }
+
+    .axes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .axis {
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      background: rgba(18, 16, 20, 0.7);
+    }
+
+    .axis strong {
+      display: block;
+      font-family: var(--title);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--amber);
+      margin-bottom: 4px;
+    }
+
+    .axis p { color: var(--frost); font-size: 0.95rem; }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0 10px;
+    }
+
+    button.ctrl {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--cream-soft);
+      font-family: var(--sans);
+      font-size: 0.95rem;
+      padding: 10px 14px;
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    button.ctrl:hover { color: var(--cream); border-color: var(--amber-dim); }
+
+    button.ctrl[aria-pressed="true"] {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #1a1208;
+      font-weight: 600;
+    }
+
+    .tools { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 12px; }
+    .tools label { display: flex; flex: 1 1 16rem; flex-direction: column; gap: 4px; min-width: min(100%, 16rem); color: var(--frost); font-size: 0.86rem; }
+    .tools input, .tools select {
+      width: 100%; min-width: 0; min-height: 44px; padding: 8px 10px; color: var(--cream); background: #161218;
+      border: 1px solid rgba(243,234,216,0.18); font: inherit;
+    }
+    .film.match { outline: 1px solid var(--amber); }
+    #busca-estado { min-height: 1.2em; }
+    .watch button {
+      background: none; border: 0; color: var(--amber); font: inherit; cursor: pointer; padding: 0; text-align: left;
+    }
+    .watch button:hover { text-decoration: underline; }
+
+    .hint {
+      color: var(--frost);
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+      max-width: 78ch;
+    }
+
+    .scroller {
+      overflow: auto;
+      max-width: 100%;
+      max-height: min(82vh, 980px);
+      max-height: min(82dvh, 980px);
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--line);
+      background:
+        radial-gradient(800px 400px at 18% 0%, rgba(226, 181, 106, 0.08), transparent 60%),
+        rgba(8, 7, 10, 0.55);
+    }
+
+    .tree-stage {
+      position: relative;
+      min-width: 3900px;
+    }
+
+    svg.tree {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: visible;
+    }
+
+    svg.tree path {
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    svg.tree path.halo { stroke-width: 11; opacity: 0.28; filter: blur(1.4px); }
+    svg.tree path.core { stroke-width: 2; opacity: 0.95; }
+    svg.tree path.cruce.core { stroke-width: 1.7; opacity: 1; }
+    svg.tree path.cruce.halo { stroke: #f6e7c1; }
+    svg.tree path.halo.dim, svg.tree path.core.dim { opacity: 0.035; }
+    svg.tree path.halo.hot { stroke-width: 12; opacity: 0.42; }
+    svg.tree path.core.hot { stroke-width: 2.6; opacity: 1; }
+    svg.tree circle.nodo { opacity: 0.9; }
+    svg.tree circle.nodo.dim { opacity: 0.08; }
+
+    table.mapa {
+      position: relative;
+      z-index: 1;
+      border-collapse: separate;
+      border-spacing: 0;
+      min-width: 3900px;
+      width: 100%;
+    }
+
+    .mapa th, .mapa td {
+      vertical-align: top;
+      border-bottom: 1px solid rgba(243, 234, 216, 0.07);
+      border-right: 1px solid rgba(243, 234, 216, 0.05);
+    }
+
+    .mapa thead th {
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      background: #141016;
+      padding: 12px 10px 10px;
+      text-align: left;
+      font-weight: 500;
+    }
+
+    .mapa thead th.year-head,
+    .mapa tbody th {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      background: #100e12;
+      width: 6.4rem;
+      min-width: 6.4rem;
+      text-align: right;
+      padding: 12px 10px;
+      white-space: nowrap;
+    }
+
+    .mapa thead th.year-head { z-index: 4; }
+
+    .u-name {
+      display: block;
+      font-family: var(--title);
+      font-size: 1.05rem;
+      letter-spacing: 0.03em;
+    }
+
+    .u-sub {
+      display: block;
+      margin-top: 2px;
+      color: var(--frost);
+      font-size: 0.82rem;
+      font-weight: 400;
+    }
+
+    .mapa thead th[data-u="616"] .u-name { color: var(--u616); }
+    .mapa thead th[data-u="828"] .u-name { color: var(--u828); }
+    .mapa thead th[data-u="10005"] .u-name { color: var(--u10005); }
+    .mapa thead th[data-u="96283"] .u-name { color: var(--u96283); }
+    .mapa thead th[data-u="120703"] .u-name { color: var(--u120703); }
+    .mapa thead th[data-u="verso"] .u-name { color: var(--uverso); }
+    .mapa thead th[data-u="tva"] .u-name { color: var(--utva); }
+    .mapa thead th[data-u="86445"] .u-name { color: var(--u86445); }
+    .mapa thead th[data-u="blade"] .u-name { color: var(--ublade); }
+    .mapa thead th[data-u="ddfox"] .u-name { color: var(--uddfox); }
+    .mapa thead th[data-u="hulk03"] .u-name { color: var(--uhulk03); }
+    .mapa thead th[data-u="fffox"] .u-name { color: var(--ufffox); }
+    .mapa thead th[data-u="ff2015"] .u-name { color: var(--uff2015); }
+    .mapa thead th[data-u="ghost"] .u-name { color: var(--ughost); }
+    .mapa thead th[data-u="688"] .u-name { color: var(--u688); }
+    .mapa thead th[data-u="howard"] .u-name { color: var(--uhoward); }
+    .mapa thead th[data-u="punisher89"] .u-name { color: var(--upunisher89); }
+    .mapa thead th[data-u="cap90"] .u-name { color: var(--ucap90); }
+    .mapa thead th[data-u="punisher04"] .u-name { color: var(--upunisher04); }
+    .mapa thead th[data-u="manthing"] .u-name { color: var(--umanthing); }
+    .mapa thead th[data-u="punisher08"] .u-name { color: var(--upunisher08); }
+    .mapa thead th[data-u="bighero"] .u-name { color: var(--ubighero); }
+
+    .yr {
+      font-family: var(--title);
+      color: var(--amber);
+      font-size: 1.15rem;
+      letter-spacing: 0.04em;
+    }
+
+    .gap td, .gap th {
+      padding: 6px 10px;
+      color: var(--amber-dim);
+      font-size: 0.85rem;
+      background: rgba(226, 181, 106, 0.03);
+    }
+
+    .mapa td { padding: 8px 8px 8px 18px; background: transparent; min-width: 168px; }
+
+    .mapa tr.is-parallel td,
+    .mapa tr.is-parallel th {
+      background: rgba(196, 51, 42, 0.07);
+    }
+
+    .stack { display: flex; flex-direction: column; gap: 6px; }
+
+    .film {
+      display: block;
+      width: 100%;
+      text-align: left;
+      border: 1px solid rgba(243, 234, 216, 0.1);
+      background: var(--cell);
+      color: inherit;
+      padding: 8px 9px 7px;
+      min-height: 44px;
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .film:hover, .film[aria-expanded="true"] {
+      border-color: var(--amber-dim);
+      background: #1d1814;
+    }
+
+    .film .t {
+      display: block;
+      font-family: var(--title);
+      font-weight: 500;
+      font-size: 0.98rem;
+      letter-spacing: 0.02em;
+      line-height: 1.15;
+    }
+
+    .film .m {
+      display: block;
+      margin-top: 3px;
+      color: var(--frost);
+      font-size: 0.78rem;
+    }
+
+    .film { position: relative; z-index: 1; }
+    .film.is-serie { background: #141820; }
+    .film.is-event { border-color: rgba(196, 51, 42, 0.55); }
+    .film.is-bridge { box-shadow: inset 0 0 0 1px rgba(226, 181, 106, 0.25); }
+    .film.is-linked { border-color: var(--amber); }
+    .film.is-faded { opacity: 0.38; }
+
+    .detail {
+      margin-top: 14px;
+      min-height: 72px;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      background: var(--booth);
+    }
+
+    .detail h2 {
+      font-family: var(--display);
+      font-size: 1.7rem;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    .detail p { margin-top: 6px; color: var(--cream-soft); max-width: 75ch; }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      margin-top: 12px;
+      color: var(--frost);
+      font-size: 0.9rem;
+    }
+
+    .swatch {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      margin-right: 6px;
+      vertical-align: -1px;
+    }
+
+    .watch { display: none; }
+    .watch.is-on { display: block; }
+    .map-view.is-off { display: none; }
+
+    .atlas-link {
+      display: inline-block;
+      margin-bottom: 14px;
+      color: var(--amber);
+      text-decoration: none;
+    }
+    .atlas-link:hover { text-decoration: underline; }
+
+    .medium { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 4px; }
+    a.medium-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-family: var(--title);
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      color: var(--frost);
+      border: 1px solid rgba(243, 234, 216, 0.16);
+      padding: 8px 14px;
+    }
+    a.medium-link[aria-current="page"] { color: var(--void); background: var(--amber); border-color: var(--amber); }
+
+    .portal {
+      display: block;
+      margin-top: 10px;
+      padding: 12px 14px;
+      border: 1px dashed #9ad0b0;
+      background: #101816;
+      color: var(--cream);
+      text-decoration: none;
+      max-width: 52ch;
+    }
+    .portal strong { display: block; color: #9ad0b0; font-weight: 600; }
+    .portal span { display: block; margin-top: 4px; color: var(--frost); font-size: 0.92rem; }
+
+    .watch ol {
+      list-style: none;
+      counter-reset: w;
+      border-top: 1px solid var(--line);
+    }
+
+    .watch li {
+      counter-increment: w;
+      display: grid;
+      grid-template-columns: 42px 1fr auto;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(243, 234, 216, 0.06);
+    }
+
+    .watch li::before {
+      content: counter(w, decimal-leading-zero);
+      font-family: var(--title);
+      color: var(--amber);
+    }
+
+    .watch h3 {
+      font-family: var(--title);
+      font-weight: 500;
+      font-size: 1.15rem;
+    }
+
+    .watch .y { font-family: var(--title); color: var(--frost); }
+
+    footer {
+      margin-top: 28px;
+      color: var(--frost);
+      font-size: 0.88rem;
+      max-width: 78ch;
+    }
+
+    @media (max-width: 52em) {
+      .axes { grid-template-columns: 1fr; }
+      .scroller { max-height: min(72vh, 720px); max-height: min(72dvh, 720px); }
+    }
+
+    @media (max-width: 40em) {
+      .wrap { padding-top: max(16px, env(safe-area-inset-top)); }
+      header.hero { padding-bottom: 16px; }
+      .hero-copy { font-size: 0.98rem; }
+      .controls { gap: 8px; }
+      button.ctrl { flex: 1 1 calc(50% - 8px); }
+      .mapa thead th.year-head,
+      .mapa tbody th {
+        width: 4.75rem;
+        min-width: 4.75rem;
+        padding: 10px 6px;
+        font-size: 0.92rem;
+        white-space: nowrap;
+      }
+      .mapa td { min-width: 9.5rem; padding-left: 12px; }
+      .watch li { grid-template-columns: 2.4rem 1fr; }
+      .watch .y { grid-column: 2; }
+      .detail, .portal { max-width: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
+    @media print {
+      body { background: #fff; color: #111; }
+      .grain, .controls { display: none; }
+      .scroller { max-height: none; overflow: visible; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="hero">
+      <a class="atlas-link" href="index.html">Universos</a>
+      <h1>Cine <em>Marvel</em></h1>
+      <div class="medium" role="group" aria-label="Cine o cómics">
+        <a class="medium-link" href="cine.html" aria-current="page">Cine</a>
+        <a class="medium-link" href="comics.html">Cómics</a>
+      </div>
+        <p class="hero-copy">
+        Cada columna es un universo. Cada fila es un año de la historia.
+        Películas y series comparten el mapa. Las ramas unen solo títulos de la misma saga. Los filamentos entre columnas son cruces reales entre Tierras.
+      </p>
+      <div class="axes">
+        <div class="axis">
+          <strong>Eje Y · el tiempo</strong>
+          <p>Baja el mapa para avanzar en la historia. Las películas alineadas en una fila suceden en paralelo.</p>
+        </div>
+        <div class="axis">
+          <strong>Eje X · los universos</strong>
+          <p>Tierra-616, Tierra-828, Fox, Raimi, Amazing, Spider-Verso, la TVA, Tierra-86445 y las otras películas, cada una en su Tierra.</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="controls" role="group" aria-label="Vista del mapa">
+      <button class="ctrl" type="button" id="view-map" aria-pressed="true">Mapa de universos</button>
+      <button class="ctrl" type="button" id="view-watch" aria-pressed="false">Orden para ver</button>
+      <button class="ctrl" type="button" id="only-parallel" aria-pressed="false">Solo años en paralelo</button>
+    </div>
+    <div class="tools">
+      <label>Buscar en el mapa
+        <input id="buscar" type="search" placeholder="Título, por ejemplo Iron Man" />
+      </label>
+      <label>Orden para ver
+        <select id="camino"></select>
+      </label>
+    </div>
+    <p class="hint" id="hint">Este mapa muestra cuándo ocurre cada historia, no el orden de estreno. Para la primera vez, usa “Orden para ver”.</p>
+    <p class="hint" id="busca-estado" aria-live="polite"></p>
+
+    <div class="map-view" id="map-view">
+      <p class="hint">Desplaza el mapa hacia el lado para ver los otros universos. Baja para avanzar en el tiempo.</p>
+      <div class="scroller" tabindex="0" aria-label="Mapa desplazable de películas por año y universo">
+        <div class="tree-stage" id="tree-stage">
+          <svg class="tree" id="tree" aria-hidden="true"></svg>
+          <table class="mapa" id="mapa">
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="legend" aria-hidden="true">
+        <span><i class="swatch" style="background:#e2b56a"></i>Tierra-616</span>
+        <span><i class="swatch" style="background:#7eb6c9"></i>Tierra-828</span>
+        <span><i class="swatch" style="background:#d4c15a"></i>Fox</span>
+        <span><i class="swatch" style="background:#d2654a"></i>Raimi</span>
+        <span><i class="swatch" style="background:#6f8fd4"></i>Amazing</span>
+        <span><i class="swatch" style="background:#c084b8"></i>Spider-Verso</span>
+        <span><i class="swatch" style="background:#9ad0b0"></i>TVA y ramas</span>
+        <span><i class="swatch" style="background:#e0a36a"></i>Tierra-86445</span>
+        <span><i class="swatch" style="background:#c45c6a"></i>Blade</span>
+        <span><i class="swatch" style="background:#b07ad6"></i>Daredevil Fox</span>
+        <span><i class="swatch" style="background:#6fbf73"></i>Hulk 2003</span>
+        <span><i class="swatch" style="background:#5aa7d6"></i>4 Fantásticos Fox</span>
+        <span><i class="swatch" style="background:#8aa0b8"></i>4 Fantásticos 2015</span>
+        <span><i class="swatch" style="background:#e07a3d"></i>Ghost Rider</span>
+        <span><i class="swatch" style="background:#d46aa0"></i>Tierra-688</span>
+        <span><i class="swatch" style="background:#6eb7c9"></i>Big Hero 6</span>
+        <span>Columnas sueltas = una película sin saga compartida</span>
+        <span>Fondo azulado = serie</span>
+        <span>Fila teñida = ese año tiene historias en paralelo</span>
+        <span>Rama de luz = misma saga</span>
+        <span>Filamento entre columnas = solo un cruce real de Tierras</span>
+      </div>
+      <aside class="detail" id="detail" aria-live="polite">
+        <h2>Elige un título</h2>
+        <p>Al pulsar una película o una serie se iluminan sus ramas: de dónde viene y hacia dónde sigue.</p>
+      </aside>
+    </div>
+
+    <section class="watch" id="watch" aria-labelledby="watch-title">
+      <h2 id="watch-title" style="font-family:var(--display);font-size:2rem;margin-bottom:8px;">Orden de estreno del UCM</h2>
+      <p class="hint" id="watch-lead">Así se estrenaron. Las ramas de otros universos están en el mapa, a la derecha del UCM.</p>
+      <ol id="watch-list"></ol>
+    </section>
+
+    <footer>
+      Años internos según la cronología del UCM a diciembre de 2026, con películas y series. En Fox, Raimi y Sony se usa el año en que transcurre la historia cuando se conoce; si no, el de estreno. Loki y What If…? van en la columna de la TVA porque salen de la línea sagrada.
+      Doomsday ocurre en 2028 dentro del universo, aunque se estrenó en diciembre de 2026. En Doomsday entran los X-Men de Fox; el Spider-Man de esa apertura no queda unido a la trilogía de Raimi, porque no está confirmado que sea el mismo. Secret Wars y Más allá del Spider-Verso quedan para 2027. Las películas para televisión y las de vídeo quedan fuera de este mapa de cines.
+    </footer>
+  </div>
+
+  <script>
+    const universes = [
+      { id: "616", name: "Tierra-616", sub: "UCM" },
+      { id: "828", name: "Tierra-828", sub: "4 Fantásticos" },
+      { id: "10005", name: "Tierra-10005", sub: "Mutantes Fox" },
+      { id: "96283", name: "Tierra-96283", sub: "Spider-Man Raimi" },
+      { id: "120703", name: "Tierra-120703", sub: "Amazing Spider-Man" },
+      { id: "verso", name: "Spider-Verso", sub: "Sony animación" },
+      { id: "tva", name: "TVA y ramas", sub: "Fuera de la línea sagrada" },
+      { id: "86445", name: "Tierra-86445", sub: "Spider-Man amistoso" },
+      { id: "blade", name: "Blade", sub: "Trilogía" },
+      { id: "ddfox", name: "Daredevil Fox", sub: "Películas 2003" },
+      { id: "hulk03", name: "Hulk 2003", sub: "Universal" },
+      { id: "fffox", name: "4F Fox", sub: "2005 y 2007" },
+      { id: "ff2015", name: "4F 2015", sub: "Reinicio Fox" },
+      { id: "ghost", name: "Ghost Rider", sub: "Sony" },
+      { id: "688", name: "Tierra-688", sub: "Sony, sin Spider-Man" },
+      { id: "bighero", name: "Big Hero 6", sub: "Animación Disney" },
+      { id: "howard", name: "Howard", sub: "1986" },
+      { id: "punisher89", name: "Castigador 1989", sub: "Cine limitado" },
+      { id: "cap90", name: "Capitán 1990", sub: "Cine limitado" },
+      { id: "punisher04", name: "Castigador 2004", sub: "Película suelta" },
+      { id: "manthing", name: "Man-Thing", sub: "Cine limitado" },
+      { id: "punisher08", name: "Castigador 2008", sub: "Reinicio" }
+    ];
+
+    const films = [
+      { title: "Capitán América: El primer vengador", year: 1943, u: "616", event: true, note: "1943–1945. La Segunda Guerra y el origen de Steve Rogers." },
+      { title: "X-Men: Primera generación", year: 1962, u: "10005", note: "La Guerra Fría y el nacimiento de los X-Men de Fox." },
+      { title: "Los 4 Fantásticos: Primeros pasos", year: 1964, u: "828", note: "Retrofuturo de Tierra-828. No es la Tierra-616." },
+      { title: "X-Men: Días del futuro pasado", year: 1973, u: "10005", note: "El grueso ocurre en 1973; el marco futuro llega a 2023." },
+      { title: "X-Men orígenes: Wolverine", year: 1979, u: "10005", note: "El pasado de Logan, con marco en esa época." },
+      { title: "X-Men: Apocalipsis", year: 1983, u: "10005", note: "Los ochenta de la línea mutante de Fox." },
+      { title: "X-Men: Dark Phoenix", year: 1992, u: "10005", note: "Continúa la línea joven de Primera generación." },
+      { title: "Capitana Marvel", year: 1995, u: "616", note: "Carol Danvers en los noventa. Clave para Endgame." },
+      { title: "X-Men", year: 2000, u: "10005", note: "Arranca la trilogía original de Fox." },
+      { title: "Spider-Man", year: 2002, u: "96283", note: "Peter Parker de Tobey Maguire." },
+      { title: "X-Men 2", year: 2003, u: "10005", note: "Sigue poco después de X-Men." },
+      { title: "Spider-Man 2", year: 2004, u: "96283", note: "Doctor Octopus y el peso de la máscara." },
+      { title: "X-Men: La batalla final", year: 2006, u: "10005", note: "Cierra la trilogía original." },
+      { title: "Spider-Man 3", year: 2007, u: "96283", note: "Veneno y el Hombre de Arena." },
+      { title: "Iron Man", year: 2010, u: "616", note: "Tony Stark se presenta al mundo." },
+      { title: "Iron Man 2", year: 2011, u: "616", parallel: "semana-2011", note: "Misma semana que Hulk y Thor." },
+      { title: "El increíble Hulk", year: 2011, u: "616", parallel: "semana-2011", note: "Misma semana que Iron Man 2 y Thor." },
+      { title: "Thor", year: 2011, u: "616", parallel: "semana-2011", note: "Misma semana que Iron Man 2 y Hulk." },
+      { title: "Los Vengadores", year: 2012, u: "616", event: true, note: "La batalla de Nueva York." },
+      { title: "El sorprendente Hombre Araña", year: 2012, u: "120703", note: "Peter Parker de Andrew Garfield." },
+      { title: "Thor: El mundo oscuro", year: 2013, u: "616", note: "El Éter y los Elfos Oscuros." },
+      { title: "Iron Man 3", year: 2013, u: "616", note: "Navidad después de Nueva York." },
+      { title: "Wolverine: Inmortal", year: 2013, u: "10005", note: "Logan en Japón, después de La batalla final." },
+      { title: "Capitán América: El soldado de invierno", year: 2014, u: "616", note: "Cae SHIELD." },
+      { title: "Guardianes de la Galaxia", year: 2014, u: "616", note: "El lado cósmico, en 2014." },
+      { title: "Guardianes de la Galaxia Vol. 2", year: 2014, u: "616", note: "También en 2014, poco después del primero." },
+      { title: "El sorprendente Hombre Araña 2", year: 2014, u: "120703", note: "Electro y el destino de Gwen." },
+      { title: "Vengadores: La era de Ultrón", year: 2015, u: "616", event: true, note: "Ultrón, Visión y Wanda." },
+      { title: "Ant-Man", year: 2015, u: "616", note: "Scott Lang entra al reino cuántico." },
+      { title: "Capitán América: Civil War", year: 2016, u: "616", event: true, parallel: "2016", note: "El equipo se rompe." },
+      { title: "Viuda Negra", year: 2016, u: "616", parallel: "2016", note: "Ocurre justo después de Civil War, aunque se estrenó en 2021." },
+      { title: "Black Panther", year: 2016, u: "616", parallel: "2016", note: "Una semana después de Civil War." },
+      { title: "Spider-Man: Homecoming", year: 2016, u: "616", parallel: "2016", note: "Meses después de Civil War." },
+      { title: "Doctor Strange", year: 2016, u: "616", parallel: "2016", note: "Empieza en 2016 y se alarga hasta 2017." },
+      { title: "Deadpool", year: 2016, u: "10005", note: "Wade Wilson en la Tierra de Fox." },
+      { title: "Thor: Ragnarok", year: 2017, u: "616", note: "Hela y el fin de Asgard." },
+      { title: "Logan", year: 2029, u: "10005", note: "El futuro de Fox: 2029." },
+      { title: "Vengadores: Infinity War", year: 2018, u: "616", event: true, parallel: "chasquido", note: "El chasquido. En paralelo con Ant-Man y la Avispa." },
+      { title: "Ant-Man y la Avispa", year: 2018, u: "616", parallel: "chasquido", note: "Ocurre mientras Thanos ataca." },
+      { title: "Deadpool 2", year: 2018, u: "10005", note: "Cable y la familia de Wade." },
+      { title: "Spider-Man: Un nuevo universo", year: 2018, u: "verso", note: "Miles Morales y el salto entre dibujos." },
+      { title: "Los nuevos mutantes", year: 2020, u: "10005", note: "Cierre de la etapa Fox en cine." },
+      { title: "Vengadores: Endgame", year: 2023, u: "616", event: true, note: "Empieza en 2018 y cierra en 2023, tras el salto de cinco años." },
+      { title: "Shang-Chi y la leyenda de los Diez Anillos", year: 2024, u: "616", parallel: "2024", note: "Primavera de 2024." },
+      { title: "Spider-Man: Lejos de casa", year: 2024, u: "616", parallel: "2024", note: "Ocho meses después de Endgame." },
+      { title: "Eternals", year: 2024, u: "616", parallel: "2024", note: "Alrededor del mismo tramo que Lejos de casa." },
+      { title: "Spider-Man: No Way Home", year: 2024, u: "616", event: true, bridge: true, parallel: "2024", note: "Sigue a Lejos de casa. Entran los Spider-Man de Raimi y Webb." },
+      { title: "Doctor Strange en el multiverso de la locura", year: 2024, u: "616", event: true, bridge: true, parallel: "2024", note: "Strange salta a Tierra-838." },
+      { title: "Deadpool y Lobezno", year: 2024, u: "616", event: true, bridge: true, note: "Sale de Tierra-10005 y entra al mapa del UCM." },
+      { title: "Black Panther: Wakanda Forever", year: 2025, u: "616", parallel: "2025", note: "Puede solaparse con Love and Thunder." },
+      { title: "Thor: Love and Thunder", year: 2025, u: "616", parallel: "2025", note: "Después de que Thor viajara con los Guardianes." },
+      { title: "Spider-Man: A través del Spider-Verso", year: 2023, u: "verso", note: "Miles recorre más Tierras del Spider-Verso." },
+      { title: "Ant-Man y la Avispa: Quantumanía", year: 2026, u: "616", parallel: "2026", note: "Kang en el reino cuántico." },
+      { title: "Guardianes de la Galaxia Vol. 3", year: 2026, u: "616", parallel: "2026", note: "Cierre de los Guardianes." },
+      { title: "The Marvels", year: 2026, u: "616", parallel: "2026", note: "Carol, Kamala y Monica." },
+      { title: "Capitán América: Brave New World", year: 2027, u: "616", parallel: "2027", note: "Sam Wilson, sobre todo a inicios de 2027." },
+      { title: "Thunderbolts*", year: 2027, u: "616", parallel: "2027", note: "Cerca de Brave New World." },
+      { title: "Spider-Man: Brand New Day", year: 2028, u: "616", parallel: "2028", note: "Cuatro años después de No Way Home." },
+      { title: "Vengadores: Doomsday", year: 2028, u: "616", event: true, bridge: true, parallel: "2028", note: "Doom reúne hilos de varios universos. Entran los X-Men de Fox y los 4 Fantásticos de Tierra-828. En la historia es 2028." },
+      { title: "Eyes of Wakanda", year: -1260, u: "616", serie: true, note: "Serie. Wakanda a través de los siglos, desde 1260 a.C. hasta 1896." },
+      { title: "Agente Carter", year: 1946, u: "616", serie: true, note: "Serie. Peggy Carter un año después de la guerra." },
+      { title: "Daredevil", year: 2015, u: "616", serie: true, note: "Serie de Netflix. Hell's Kitchen después de Nueva York. Temporadas 1 a 3." },
+      { title: "Jessica Jones", year: 2015, u: "616", serie: true, note: "Serie de Netflix. Investigación en Nueva York." },
+      { title: "Luke Cage", year: 2015, u: "616", serie: true, note: "Serie de Netflix. Harlem." },
+      { title: "Iron Fist", year: 2016, u: "616", serie: true, note: "Serie de Netflix. Danny Rand vuelve a Nueva York." },
+      { title: "The Defenders", year: 2016, u: "616", serie: true, note: "Serie de Netflix. Daredevil, Jessica, Luke e Iron Fist juntos." },
+      { title: "The Punisher", year: 2016, u: "616", serie: true, note: "Serie de Netflix. Frank Castle después de Daredevil." },
+      { title: "Your Friendly Neighborhood Spider-Man", year: 2016, u: "86445", serie: true, note: "Serie animada en Tierra-86445, alrededor de Civil War." },
+      { title: "Loki", year: 2012, u: "tva", serie: true, bridge: true, note: "Serie. Sale de 2012, cuando Loki escapa en Endgame, y ocurre en la TVA." },
+      { title: "What If…?", year: 2012, u: "tva", serie: true, note: "Serie animada. Ramas que nacen después de Loki." },
+      { title: "Marvel Zombies", year: 2023, u: "tva", serie: true, note: "Serie. Una rama infectada, nacida de What If…?." },
+      { title: "WandaVision", year: 2023, u: "616", serie: true, note: "Serie. Tres semanas después de Endgame." },
+      { title: "Falcon y el Soldado de Invierno", year: 2024, u: "616", serie: true, note: "Serie. Seis meses después de Endgame." },
+      { title: "Hawkeye", year: 2024, u: "616", serie: true, note: "Serie. Navidad de 2024, un año después de Endgame." },
+      { title: "She-Hulk: Defensora de héroes", year: 2024, u: "616", serie: true, note: "Serie. Poco después de Shang-Chi." },
+      { title: "Moon Knight", year: 2025, u: "616", serie: true, note: "Serie. Después de Hawkeye, a inicios de 2025." },
+      { title: "Echo", year: 2025, u: "616", serie: true, note: "Serie. Cinco meses después de Hawkeye." },
+      { title: "Ms. Marvel", year: 2025, u: "616", serie: true, note: "Serie. Kamala Khan, antes de The Marvels." },
+      { title: "Ironheart", year: 2025, u: "616", serie: true, note: "Serie. Unos seis meses después de Wakanda Forever." },
+      { title: "Werewolf by Night", year: 2025, u: "616", serie: true, note: "Especial. La cronología oficial lo sitúa después de Love and Thunder." },
+      { title: "Guardianes: especial de fiestas", year: 2025, u: "616", serie: true, note: "Especial. Entre Love and Thunder y Guardianes Vol. 3." },
+      { title: "Invasión secreta", year: 2026, u: "616", serie: true, note: "Serie. Unos treinta años después de Capitana Marvel." },
+      { title: "Agatha, ¿quién si no?", year: 2026, u: "616", serie: true, note: "Serie. Tres años después de WandaVision." },
+      { title: "Wonder Man", year: 2026, u: "616", serie: true, note: "Serie. De finales de 2025 a mediados de 2027." },
+      { title: "Daredevil: Born Again", year: 2027, u: "616", serie: true, note: "Serie. Temporadas 1 y 2, después de Echo." },
+      { title: "The Punisher: One Last Kill", year: 2027, u: "616", serie: true, note: "Especial. En paralelo con Born Again, temporada 2." },
+      { title: "VisionQuest", year: 2028, u: "616", serie: true, note: "Serie. Cerca de Brand New Day, años después de WandaVision." },
+      { title: "Howard el Pato", year: 1986, u: "howard", note: "Película de 1986. Universo propio, sin rama con el UCM." },
+      { title: "El Castigador (1989)", year: 1989, u: "punisher89", note: "Estreno limitado en cines. Continuidad propia, distinta de las películas posteriores." },
+      { title: "Capitán América (1990)", year: 1990, u: "cap90", note: "Estreno limitado en cines. No es el Capitán América del UCM." },
+      { title: "Blade", year: 1998, u: "blade", note: "Arranca la trilogía de Blade. No pertenece al UCM." },
+      { title: "Blade II", year: 2002, u: "blade", note: "Sigue a Blade." },
+      { title: "Daredevil (2003)", year: 2003, u: "ddfox", note: "Película de Fox. No es la serie del UCM." },
+      { title: "Hulk (2003)", year: 2003, u: "hulk03", note: "La película de Ang Lee. No es El increíble Hulk del UCM." },
+      { title: "Madame Web", year: 2003, u: "688", note: "La historia ocurre en 2003, en Tierra-688. No continúa a Venom." },
+      { title: "El Castigador (2004)", year: 2004, u: "punisher04", note: "Película de 2004. No continúa la de 1989 ni la serie." },
+      { title: "Blade: Trinity", year: 2004, u: "blade", note: "Cierra la trilogía de Blade." },
+      { title: "Elektra", year: 2005, u: "ddfox", note: "Sigue a Daredevil (2003)." },
+      { title: "Los 4 Fantásticos (2005)", year: 2005, u: "fffox", note: "Primera película de Fox de los 4 Fantásticos. No es Tierra-828." },
+      { title: "Man-Thing", year: 2005, u: "manthing", note: "Estreno limitado en cines. Universo propio." },
+      { title: "Ghost Rider: El motorista fantasma", year: 2007, u: "ghost", note: "Johnny Blaze. Universo propio, fuera del UCM." },
+      { title: "Los 4 Fantásticos y Silver Surfer", year: 2007, u: "fffox", note: "Sigue a Los 4 Fantásticos (2005)." },
+      { title: "El Castigador: Zona de guerra", year: 2008, u: "punisher08", note: "Reinicio. No continúa El Castigador (2004)." },
+      { title: "Ghost Rider: Espíritu de venganza", year: 2012, u: "ghost", note: "Secuela de Ghost Rider, años después." },
+      { title: "Big Hero 6", year: 2014, u: "bighero", note: "Película animada. San Fransokyo, fuera del UCM." },
+      { title: "Los 4 Fantásticos (2015)", year: 2015, u: "ff2015", note: "Reinicio de Fox. No continúa las películas de 2005." },
+      { title: "Venom", year: 2018, u: "688", note: "Tierra-688. El Spider-Verso visita esta Tierra." },
+      { title: "Venom: Habrá matanza", year: 2021, u: "688", note: "Sigue a Venom." },
+      { title: "Morbius", year: 2022, u: "688", note: "Misma Tierra-688. No continúa la trilogía de Venom." },
+      { title: "Venom: El último baile", year: 2024, u: "688", note: "Cierra la trilogía de Venom." },
+      { title: "Kraven el cazador", year: 2024, u: "688", note: "Origen de Kraven en Tierra-688. No continúa a Venom." }
+    ];
+
+    const watch = [
+      "Iron Man", "El increíble Hulk", "Iron Man 2", "Thor", "Capitán América: El primer vengador", "Los Vengadores",
+      "Iron Man 3", "Thor: El mundo oscuro", "Capitán América: El soldado de invierno", "Guardianes de la Galaxia",
+      "Vengadores: La era de Ultrón", "Ant-Man", "Capitán América: Civil War", "Doctor Strange", "Guardianes de la Galaxia Vol. 2",
+      "Spider-Man: Homecoming", "Thor: Ragnarok", "Black Panther", "Vengadores: Infinity War", "Ant-Man y la Avispa",
+      "Capitana Marvel", "Vengadores: Endgame", "Spider-Man: Lejos de casa", "Viuda Negra",
+      "Shang-Chi y la leyenda de los Diez Anillos", "Eternals", "Spider-Man: No Way Home",
+      "Doctor Strange en el multiverso de la locura", "Thor: Love and Thunder", "Black Panther: Wakanda Forever",
+      "Ant-Man y la Avispa: Quantumanía", "Guardianes de la Galaxia Vol. 3", "The Marvels", "Deadpool y Lobezno",
+      "Capitán América: Brave New World", "Thunderbolts*", "Los 4 Fantásticos: Primeros pasos",
+      "Spider-Man: Brand New Day", "Vengadores: Doomsday"
+    ];
+
+    const viewingPaths = {
+      ucm: {
+        name: "UCM",
+        lead: "Así se estrenaron las películas del UCM. Las ramas de otros universos están en el mapa.",
+        titles: watch
+      },
+      fox: {
+        name: "Mutantes Fox",
+        lead: "La línea mutante de Fox, hasta su cruce con el UCM.",
+        titles: ["X-Men: Primera generación", "X-Men orígenes: Wolverine", "X-Men", "X-Men 2", "X-Men: La batalla final", "Wolverine: Inmortal", "X-Men: Días del futuro pasado", "X-Men: Apocalipsis", "X-Men: Dark Phoenix", "Deadpool", "Deadpool 2", "Logan", "Los nuevos mutantes", "Deadpool y Lobezno"]
+      },
+      spiderman: {
+        name: "Spider-Man",
+        lead: "Raimi, Amazing, el UCM y el Spider-Verso.",
+        titles: ["Spider-Man", "Spider-Man 2", "Spider-Man 3", "El sorprendente Hombre Araña", "El sorprendente Hombre Araña 2", "Spider-Man: Homecoming", "Spider-Man: Lejos de casa", "Spider-Man: No Way Home", "Spider-Man: Un nuevo universo", "Spider-Man: A través del Spider-Verso", "Your Friendly Neighborhood Spider-Man", "Spider-Man: Brand New Day"]
+      },
+      fantasticos: {
+        name: "4 Fantásticos",
+        lead: "Tierra-828 y el cruce hacia Doomsday.",
+        titles: ["Los 4 Fantásticos: Primeros pasos", "Vengadores: Doomsday"]
+      },
+      calle: {
+        name: "Calle",
+        lead: "Las series de Netflix y lo que siguió en el UCM.",
+        titles: ["Daredevil", "Jessica Jones", "Luke Cage", "Iron Fist", "The Defenders", "The Punisher", "Echo", "Daredevil: Born Again", "The Punisher: One Last Kill"]
+      },
+      multiverso: {
+        name: "Multiverso",
+        lead: "Los cruces entre Tierras que ya están en el mapa de cine.",
+        titles: ["Loki", "What If…?", "Spider-Man: No Way Home", "Doctor Strange en el multiverso de la locura", "Deadpool y Lobezno", "Marvel Zombies", "Los 4 Fantásticos: Primeros pasos", "Vengadores: Doomsday"]
+      },
+      otras: {
+        name: "Otras películas",
+        lead: "Películas de Marvel que no siguen la saga del UCM. Cada una está en su Tierra.",
+        titles: ["Howard el Pato", "El Castigador (1989)", "Capitán América (1990)", "Blade", "Blade II", "Daredevil (2003)", "Hulk (2003)", "Madame Web", "El Castigador (2004)", "Blade: Trinity", "Elektra", "Los 4 Fantásticos (2005)", "Man-Thing", "Ghost Rider: El motorista fantasma", "Los 4 Fantásticos y Silver Surfer", "El Castigador: Zona de guerra", "Ghost Rider: Espíritu de venganza", "Big Hero 6", "Los 4 Fantásticos (2015)", "Venom", "Venom: Habrá matanza", "Morbius", "Venom: El último baile", "Kraven el cazador"]
+      }
+    };
+    let pathKey = "ucm";
+
+    const links = [
+      ["Capitán América: El primer vengador", "Los Vengadores", "rama"],
+      ["Iron Man", "Iron Man 2", "rama"],
+      ["Iron Man 2", "Los Vengadores", "rama"],
+      ["El increíble Hulk", "Los Vengadores", "rama"],
+      ["Thor", "Los Vengadores", "rama"],
+      ["Los Vengadores", "Iron Man 3", "rama"],
+      ["Los Vengadores", "Thor: El mundo oscuro", "rama"],
+      ["Thor: El mundo oscuro", "Thor: Ragnarok", "rama"],
+      ["Los Vengadores", "Capitán América: El soldado de invierno", "rama"],
+      ["Capitán América: El soldado de invierno", "Vengadores: La era de Ultrón", "rama"],
+      ["Guardianes de la Galaxia", "Guardianes de la Galaxia Vol. 2", "rama"],
+      ["Vengadores: La era de Ultrón", "Capitán América: Civil War", "rama"],
+      ["Ant-Man", "Capitán América: Civil War", "rama"],
+      ["Ant-Man", "Ant-Man y la Avispa", "rama"],
+      ["Capitán América: Civil War", "Viuda Negra", "rama"],
+      ["Capitán América: Civil War", "Black Panther", "rama"],
+      ["Capitán América: Civil War", "Spider-Man: Homecoming", "rama"],
+      ["Capitán América: Civil War", "Doctor Strange", "rama"],
+      ["Doctor Strange", "Vengadores: Infinity War", "rama"],
+      ["Spider-Man: Homecoming", "Vengadores: Infinity War", "rama"],
+      ["Spider-Man: Homecoming", "Spider-Man: Lejos de casa", "rama"],
+      ["Viuda Negra", "Vengadores: Infinity War", "rama"],
+      ["Black Panther", "Vengadores: Infinity War", "rama"],
+      ["Thor: Ragnarok", "Vengadores: Infinity War", "rama"],
+      ["Guardianes de la Galaxia Vol. 2", "Vengadores: Infinity War", "rama"],
+      ["Vengadores: Infinity War", "Vengadores: Endgame", "rama"],
+      ["Capitana Marvel", "Vengadores: Endgame", "rama"],
+      ["Ant-Man y la Avispa", "Vengadores: Endgame", "rama"],
+      ["Vengadores: Endgame", "Spider-Man: Lejos de casa", "rama"],
+      ["Vengadores: Endgame", "Shang-Chi y la leyenda de los Diez Anillos", "rama"],
+      ["Vengadores: Endgame", "Eternals", "rama"],
+      ["Spider-Man: Lejos de casa", "Spider-Man: No Way Home", "rama"],
+      ["Spider-Man: No Way Home", "Spider-Man: Brand New Day", "rama"],
+      ["Spider-Man: No Way Home", "Doctor Strange en el multiverso de la locura", "rama"],
+      ["Doctor Strange", "Doctor Strange en el multiverso de la locura", "rama"],
+      ["Black Panther", "Black Panther: Wakanda Forever", "rama"],
+      ["Thor: Ragnarok", "Thor: Love and Thunder", "rama"],
+      ["Thor: Love and Thunder", "Guardianes de la Galaxia Vol. 3", "rama"],
+      ["Capitana Marvel", "The Marvels", "rama"],
+      ["Ant-Man y la Avispa", "Ant-Man y la Avispa: Quantumanía", "rama"],
+      ["Vengadores: Endgame", "Capitán América: Brave New World", "rama"],
+      ["Viuda Negra", "Thunderbolts*", "rama"],
+      ["Los 4 Fantásticos: Primeros pasos", "Vengadores: Doomsday", "cruce"],
+      ["X-Men", "Vengadores: Doomsday", "cruce"],
+      ["Blade", "Blade II", "rama"],
+      ["Blade II", "Blade: Trinity", "rama"],
+      ["Daredevil (2003)", "Elektra", "rama"],
+      ["Los 4 Fantásticos (2005)", "Los 4 Fantásticos y Silver Surfer", "rama"],
+      ["Ghost Rider: El motorista fantasma", "Ghost Rider: Espíritu de venganza", "rama"],
+      ["Venom", "Venom: Habrá matanza", "rama"],
+      ["Venom: Habrá matanza", "Venom: El último baile", "rama"],
+      ["Spider-Man: A través del Spider-Verso", "Venom", "cruce"],
+      ["Deadpool y Lobezno", "Vengadores: Doomsday", "rama"],
+      ["Spider-Man: Brand New Day", "Vengadores: Doomsday", "rama"],
+      ["X-Men: Primera generación", "X-Men: Días del futuro pasado", "rama"],
+      ["X-Men: Primera generación", "X-Men: Apocalipsis", "rama"],
+      ["X-Men: Apocalipsis", "X-Men: Dark Phoenix", "rama"],
+      ["X-Men", "X-Men 2", "rama"],
+      ["X-Men 2", "X-Men: La batalla final", "rama"],
+      ["X-Men: La batalla final", "Wolverine: Inmortal", "rama"],
+      ["X-Men orígenes: Wolverine", "Wolverine: Inmortal", "rama"],
+      ["Wolverine: Inmortal", "Logan", "rama"],
+      ["Deadpool", "Deadpool 2", "rama"],
+      ["Deadpool 2", "Deadpool y Lobezno", "cruce"],
+      ["Logan", "Deadpool y Lobezno", "cruce"],
+      ["Spider-Man", "Spider-Man 2", "rama"],
+      ["Spider-Man 2", "Spider-Man 3", "rama"],
+      ["Spider-Man 3", "Spider-Man: No Way Home", "cruce"],
+      ["El sorprendente Hombre Araña", "El sorprendente Hombre Araña 2", "rama"],
+      ["El sorprendente Hombre Araña 2", "Spider-Man: No Way Home", "cruce"],
+      ["Spider-Man: Un nuevo universo", "Spider-Man: A través del Spider-Verso", "rama"],
+      ["Capitán América: El primer vengador", "Agente Carter", "rama"],
+      ["Los Vengadores", "Daredevil", "rama"],
+      ["Daredevil", "The Defenders", "rama"],
+      ["Jessica Jones", "The Defenders", "rama"],
+      ["Luke Cage", "The Defenders", "rama"],
+      ["Iron Fist", "The Defenders", "rama"],
+      ["Daredevil", "The Punisher", "rama"],
+      ["Daredevil", "Daredevil: Born Again", "rama"],
+      ["The Punisher", "The Punisher: One Last Kill", "rama"],
+      ["Echo", "Daredevil: Born Again", "rama"],
+      ["Daredevil: Born Again", "The Punisher: One Last Kill", "rama"],
+      ["Vengadores: Endgame", "Loki", "cruce"],
+      ["Loki", "What If…?", "rama"],
+      ["What If…?", "Marvel Zombies", "rama"],
+      ["Loki", "Deadpool y Lobezno", "cruce"],
+      ["Vengadores: Endgame", "WandaVision", "rama"],
+      ["WandaVision", "Doctor Strange en el multiverso de la locura", "rama"],
+      ["WandaVision", "Agatha, ¿quién si no?", "rama"],
+      ["Agatha, ¿quién si no?", "VisionQuest", "rama"],
+      ["Vengadores: Endgame", "Falcon y el Soldado de Invierno", "rama"],
+      ["Falcon y el Soldado de Invierno", "Capitán América: Brave New World", "rama"],
+      ["Vengadores: Endgame", "Hawkeye", "rama"],
+      ["Hawkeye", "Echo", "rama"],
+      ["Hawkeye", "Moon Knight", "rama"],
+      ["Shang-Chi y la leyenda de los Diez Anillos", "She-Hulk: Defensora de héroes", "rama"],
+      ["Ms. Marvel", "The Marvels", "rama"],
+      ["Capitana Marvel", "Invasión secreta", "rama"],
+      ["Invasión secreta", "The Marvels", "rama"],
+      ["Black Panther: Wakanda Forever", "Ironheart", "rama"],
+      ["Thor: Love and Thunder", "Werewolf by Night", "rama"],
+      ["Thor: Love and Thunder", "Guardianes: especial de fiestas", "rama"],
+      ["Guardianes: especial de fiestas", "Guardianes de la Galaxia Vol. 3", "rama"]
+    ];
+
+    const universeColor = {
+      "616": "#e2b56a",
+      "828": "#7eb6c9",
+      "10005": "#d4c15a",
+      "96283": "#d2654a",
+      "120703": "#6f8fd4",
+      verso: "#c084b8",
+      tva: "#9ad0b0",
+      "86445": "#e0a36a",
+      blade: "#c45c6a",
+      ddfox: "#b07ad6",
+      hulk03: "#6fbf73",
+      fffox: "#5aa7d6",
+      ff2015: "#8aa0b8",
+      ghost: "#e07a3d",
+      "688": "#d46aa0",
+      bighero: "#6eb7c9",
+      howard: "#c9b27a",
+      punisher89: "#a89080",
+      cap90: "#7f9bb3",
+      punisher04: "#c4a484",
+      manthing: "#7d9a6a",
+      punisher08: "#b08978"
+    };
+
+    films.forEach((f, i) => { f.id = "f" + i; });
+
+    const years = [...new Set(films.map((f) => f.year))].sort((a, b) => a - b);
+
+    function yearLabel(year) {
+      return year < 0 ? `${Math.abs(year)} a.C.` : String(year);
+    }
+    let onlyParallel = false;
+    let selectedId = null;
+    const detail = document.getElementById("detail");
+
+    function filmsAt(year, universe) {
+      return films.filter((f) => f.year === year && f.u === universe);
+    }
+
+    function yearIsParallel(year) {
+      const row = films.filter((f) => f.year === year);
+      if (row.length > 1) return true;
+      return row.some((f) => f.parallel);
+    }
+
+    function renderMap() {
+      const thead = document.querySelector("#mapa thead");
+      const tbody = document.querySelector("#mapa tbody");
+      thead.innerHTML = `<tr>
+        <th class="year-head" scope="col">Año</th>
+        ${universes.map((u) => `<th scope="col" data-u="${u.id}"><span class="u-name">${u.name}</span><span class="u-sub">${u.sub}</span></th>`).join("")}
+      </tr>`;
+
+      let html = "";
+      let prev = null;
+      years.forEach((year) => {
+        if (onlyParallel && !yearIsParallel(year)) return;
+        if (prev !== null && year - prev > 3) {
+          html += `<tr class="gap"><th scope="row">···</th><td colspan="${universes.length}">Salto de ${year - prev} años</td></tr>`;
+        }
+        prev = year;
+        const parallel = yearIsParallel(year);
+        html += `<tr class="${parallel ? "is-parallel" : ""}">
+          <th scope="row"><span class="yr">${yearLabel(year)}</span></th>
+          ${universes.map((u) => {
+            const cell = filmsAt(year, u.id);
+            if (!cell.length) return `<td></td>`;
+            return `<td><div class="stack">${cell.map((f) => `
+              <button class="film${f.event ? " is-event" : ""}${f.bridge ? " is-bridge" : ""}${f.serie ? " is-serie" : ""}" type="button" data-id="${f.id}" data-title="${f.title.replace(/"/g, "&quot;")}" aria-expanded="false">
+                <span class="t">${f.title}</span>
+                <span class="m">${f.serie ? "Serie · " : ""}${f.parallel ? "En paralelo · " : ""}${u.sub}</span>
+              </button>`).join("")}</div></td>`;
+          }).join("")}
+        </tr>`;
+      });
+      tbody.innerHTML = html;
+      requestAnimationFrame(drawTree);
+    }
+
+    function filmByTitle(title) {
+      return films.find((f) => f.title === title);
+    }
+
+    function nodeBox(id) {
+      const el = document.querySelector(`.film[data-id="${id}"]`);
+      const stage = document.getElementById("tree-stage");
+      if (!el || !stage) return null;
+      const a = el.getBoundingClientRect();
+      const b = stage.getBoundingClientRect();
+      return {
+        left: a.left - b.left,
+        right: a.right - b.left,
+        cy: a.top - b.top + a.height / 2,
+        cx: a.left - b.left + a.width / 2
+      };
+    }
+
+    function curve(a, b, kind, sameUniverse) {
+      if (sameUniverse && kind !== "cruce") {
+        const spine = Math.min(a.left, b.left) - 12;
+        return `M ${a.left} ${a.cy} C ${spine} ${a.cy}, ${spine} ${b.cy}, ${b.left} ${b.cy}`;
+      }
+      const targetOnLeft = b.cx < a.cx;
+      const leave = targetOnLeft ? a.left : a.right;
+      const arrive = targetOnLeft ? b.right : b.left;
+      const gutter = targetOnLeft ? a.left - 16 : a.right + 16;
+      return `M ${leave} ${a.cy} C ${gutter} ${a.cy}, ${gutter} ${a.cy}, ${gutter} ${(a.cy + b.cy) / 2} C ${gutter} ${b.cy}, ${gutter} ${b.cy}, ${arrive} ${b.cy}`;
+    }
+
+    function connectedIds(id) {
+      const ids = new Set([id]);
+      links.forEach(([from, to]) => {
+        const a = filmByTitle(from);
+        const b = filmByTitle(to);
+        if (!a || !b) return;
+        if (a.id === id) ids.add(b.id);
+        if (b.id === id) ids.add(a.id);
+      });
+      return ids;
+    }
+
+    function drawTree() {
+      const svg = document.getElementById("tree");
+      const stage = document.getElementById("tree-stage");
+      if (!svg || !stage) return;
+      const w = stage.scrollWidth;
+      const h = stage.scrollHeight;
+      svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+      svg.setAttribute("width", String(w));
+      svg.setAttribute("height", String(h));
+
+      const hot = selectedId ? connectedIds(selectedId) : null;
+      const paths = links.map(([fromTitle, toTitle, kind]) => {
+        const from = filmByTitle(fromTitle);
+        const to = filmByTitle(toTitle);
+        if (!from || !to) return "";
+        const a = nodeBox(from.id);
+        const b = nodeBox(to.id);
+        if (!a || !b) return "";
+        const color = kind === "cruce" ? "#f6e7c1" : (universeColor[from.u] || "#e2b56a");
+        const d = curve(a, b, kind, from.u === to.u);
+        let state = "";
+        if (hot) state = (from.id === selectedId || to.id === selectedId) ? " hot" : " dim";
+        const leaveX = kind === "cruce" ? (b.cx < a.cx ? a.left : a.right) : a.left;
+        const arriveX = kind === "cruce" ? (b.cx < a.cx ? b.right : b.left) : b.left;
+        return `<path class="halo ${kind}${state}" d="${d}" stroke="${color}"></path>
+          <path class="core ${kind}${state}" d="${d}" stroke="${color}"></path>
+          <circle class="nodo${state}" cx="${leaveX}" cy="${a.cy}" r="2.4" fill="${color}"></circle>
+          <circle class="nodo${state}" cx="${arriveX}" cy="${b.cy}" r="2.4" fill="${color}"></circle>`;
+      }).join("");
+      svg.innerHTML = paths;
+
+      document.querySelectorAll(".film").forEach((btn) => {
+        const id = btn.dataset.id;
+        btn.classList.toggle("is-faded", Boolean(hot) && !hot.has(id));
+        btn.classList.toggle("is-linked", Boolean(hot) && hot.has(id) && id !== selectedId);
+      });
+    }
+
+    function showFilm(title) {
+      const f = films.find((x) => x.title === title);
+      if (!f) return;
+      selectedId = f.id;
+      const u = universes.find((x) => x.id === f.u);
+      const prev = links.filter((l) => l[1] === f.title).map((l) => l[0]);
+      const next = links.filter((l) => l[0] === f.title).map((l) => l[1]);
+      document.querySelectorAll(".film").forEach((btn) => {
+        btn.setAttribute("aria-expanded", btn.dataset.title === title ? "true" : "false");
+      });
+      const fromText = prev.length ? ` Viene de: ${prev.join(", ")}.` : " Abre su rama.";
+      const toText = next.length ? ` Sigue hacia: ${next.join(", ")}.` : " Cierra esta rama por ahora.";
+      detail.innerHTML = `<h2>${f.title}</h2><p>${yearLabel(f.year)} · ${u.name} (${u.sub}). ${f.note}${fromText}${toText}</p>`;
+      drawTree();
+    }
+
+    function fillPathSelect() {
+      const select = document.getElementById("camino");
+      select.innerHTML = Object.entries(viewingPaths).map(([key, path]) => `<option value="${key}">${path.name}</option>`).join("");
+      select.value = pathKey;
+    }
+
+    function renderWatch() {
+      const path = viewingPaths[pathKey];
+      document.getElementById("watch-title").textContent = "Orden para ver: " + path.name;
+      document.getElementById("watch-lead").textContent = path.lead;
+      document.getElementById("watch-list").innerHTML = path.titles.map((title) => {
+        const f = films.find((x) => x.title === title);
+        return `<li><button type="button" data-title="${title}">${title}</button><span class="y">${f ? yearLabel(f.year) : ""}</span></li>`;
+      }).join("");
+    }
+
+    function fold(text) {
+      return text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
+    }
+
+    function revealCard(card) {
+      const scroller = document.querySelector(".scroller");
+      if (!card || !scroller) return;
+      const head = scroller.querySelector("thead");
+      const headH = head ? head.getBoundingClientRect().height : 0;
+      const box = card.getBoundingClientRect();
+      const frame = scroller.getBoundingClientRect();
+      scroller.scrollTop += box.top - frame.top - headH - 12;
+      scroller.scrollLeft += box.left - frame.left - 12;
+      card.scrollIntoView({ block: "center", inline: "center" });
+    }
+
+    function goToMapStart() {
+      const scroller = document.querySelector(".scroller");
+      setView("map");
+      if (!scroller) return;
+      scroller.scrollTop = 0;
+      scroller.scrollLeft = 0;
+      scroller.scrollIntoView({ block: "start" });
+    }
+
+    function ensureMapShows(title) {
+      const visible = [...document.querySelectorAll(".film")].some((btn) => btn.dataset.title === title);
+      if (visible) return;
+      if (onlyParallel) {
+        onlyParallel = false;
+        document.getElementById("only-parallel").setAttribute("aria-pressed", "false");
+        renderMap();
+      }
+    }
+
+    function jumpTo(title) {
+      setView("map");
+      ensureMapShows(title);
+      showFilm(title);
+      const card = [...document.querySelectorAll(".film")].find((el) => el.dataset.title === title);
+      revealCard(card);
+    }
+
+    function searchMap(query) {
+      const q = fold(query.trim());
+      const status = document.getElementById("busca-estado");
+      if (!q) {
+        document.querySelectorAll(".film").forEach((btn) => btn.classList.remove("match"));
+        status.textContent = "";
+        goToMapStart();
+        return;
+      }
+      setView("map");
+      const matches = films.filter((f) => fold(f.title).includes(q));
+      if (matches.length) ensureMapShows(matches[0].title);
+      const cards = [...document.querySelectorAll(".film")];
+      cards.forEach((btn) => btn.classList.toggle("match", fold(btn.dataset.title).includes(q)));
+      if (!matches.length) {
+        status.textContent = "No hay coincidencias en el mapa.";
+        return;
+      }
+      showFilm(matches[0].title);
+      revealCard(cards.find((btn) => btn.dataset.title === matches[0].title));
+      status.textContent = matches.length === 1
+        ? "1 coincidencia. El mapa llegó a ese título."
+        : matches.length + " coincidencias. El mapa llegó a la primera.";
+    }
+
+    function openPathStart() {
+      renderWatch();
+      const first = viewingPaths[pathKey].titles[0];
+      document.getElementById("busca-estado").textContent = "Inicio del orden para ver: " + first + ".";
+      jumpTo(first);
+    }
+
+    document.getElementById("mapa").addEventListener("click", (e) => {
+      const btn = e.target.closest(".film");
+      if (btn) showFilm(btn.dataset.title);
+    });
+
+    function setView(view) {
+      const mapOn = view === "map";
+      document.getElementById("view-map").setAttribute("aria-pressed", mapOn ? "true" : "false");
+      document.getElementById("view-watch").setAttribute("aria-pressed", mapOn ? "false" : "true");
+      document.getElementById("map-view").classList.toggle("is-off", !mapOn);
+      document.getElementById("watch").classList.toggle("is-on", !mapOn);
+      document.getElementById("only-parallel").hidden = !mapOn;
+      document.getElementById("hint").textContent = mapOn
+        ? "Este mapa muestra cuándo ocurre cada historia, no el orden de estreno. Para la primera vez, usa “Orden para ver”."
+        : "Orden de estreno del UCM, de Iron Man a Doomsday. El año de la derecha es el de la historia, no el del cine.";
+      document.querySelector(".axes").hidden = !mapOn;
+      if (mapOn) requestAnimationFrame(drawTree);
+    }
+
+    document.getElementById("view-map").addEventListener("click", () => setView("map"));
+    document.getElementById("view-watch").addEventListener("click", () => {
+      setView("watch");
+      renderWatch();
+      document.getElementById("watch").scrollIntoView({ block: "start" });
+      document.getElementById("busca-estado").textContent = "Inicio del orden para ver: " + viewingPaths[pathKey].titles[0] + ".";
+    });
+    document.getElementById("watch-list").addEventListener("click", (e) => {
+      const btn = e.target.closest("button");
+      if (btn) jumpTo(btn.dataset.title);
+    });
+    document.getElementById("camino").addEventListener("change", (e) => {
+      pathKey = e.target.value;
+      openPathStart();
+    });
+    document.getElementById("buscar").addEventListener("input", (e) => searchMap(e.target.value));
+
+    document.getElementById("only-parallel").addEventListener("click", () => {
+      onlyParallel = !onlyParallel;
+      document.getElementById("only-parallel").setAttribute("aria-pressed", onlyParallel ? "true" : "false");
+      renderMap();
+    });
+
+    window.addEventListener("resize", () => requestAnimationFrame(drawTree));
+
+    fillPathSelect();
+    renderMap();
+    renderWatch();
+  </script>
+</body>
+</html>

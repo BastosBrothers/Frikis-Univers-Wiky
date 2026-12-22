@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Marvel Cómics — mapa de universos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Oswald:wght@400;500&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --void: #08070a;
+      --cream: #f3ead8;
+      --soft: #d9cbb3;
+      --frost: #b7c3ce;
+      --amber: #e2b56a;
+      --line: rgba(226, 181, 106, 0.22);
+      --display: "Cormorant Garamond", "Times New Roman", serif;
+      --title: "Oswald", "Arial Narrow", sans-serif;
+      --sans: "Source Sans 3", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { overflow-x: clip; }
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: clip;
+      background: radial-gradient(1000px 520px at 40% -10%, rgba(226, 181, 106, 0.1), transparent 55%), var(--void);
+      color: var(--cream);
+      font-family: var(--sans);
+      line-height: 1.45;
+    }
+    ::selection { background: var(--amber); color: #08070a; }
+    :focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
+    .wrap { width: min(1480px, 100%); margin: 0 auto; padding: max(20px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(56px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); }
+    a.back { color: var(--amber); text-decoration: none; }
+    h1 { margin-top: 12px; font-family: var(--display); font-size: clamp(2.3rem, 5vw, 4rem); font-weight: 600; line-height: 0.92; }
+    h1 em { font-style: italic; color: var(--amber); font-weight: 500; }
+    .lead { margin-top: 12px; max-width: 70ch; color: var(--soft); }
+    .hint { margin: 14px 0; color: var(--frost); max-width: 78ch; }
+    .scroller { overflow: auto; max-width: 100%; max-height: min(78vh, 900px); max-height: min(78dvh, 900px); overscroll-behavior: contain; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); }
+    .stage { position: relative; min-width: 4400px; }
+    svg.tree { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+    svg.tree path { fill: none; stroke-linecap: round; }
+    svg.tree path.halo { stroke-width: 10; opacity: 0.25; }
+    svg.tree path.core { stroke-width: 1.8; opacity: 0.95; }
+    svg.tree path.cruce.core { stroke-dasharray: 5 4; }
+    svg.tree path.dim { opacity: 0.04; }
+    svg.tree path.hot { opacity: 1; }
+    table { position: relative; z-index: 1; border-collapse: separate; border-spacing: 0; width: 100%; min-width: 4400px; }
+    th, td { vertical-align: top; border-bottom: 1px solid rgba(243,234,216,0.07); border-right: 1px solid rgba(243,234,216,0.05); }
+    thead th { position: sticky; top: 0; z-index: 3; background: #141016; text-align: left; padding: 12px 10px; font-weight: 500; }
+    tbody th, thead th.year { position: sticky; left: 0; z-index: 2; background: #100e12; width: 78px; text-align: right; padding: 10px; }
+    thead th.year { z-index: 4; }
+    .u-name { display: block; font-family: var(--title); font-size: 1.02rem; }
+    .u-sub { display: block; color: var(--frost); font-size: 0.8rem; font-weight: 400; }
+    .yr { font-family: var(--title); color: var(--amber); font-size: 1.1rem; }
+    td { padding: 8px 8px 8px 16px; min-width: 170px; }
+    tr.parallel td, tr.parallel th { background: rgba(196, 51, 42, 0.07); }
+    .stack { display: flex; flex-direction: column; gap: 6px; }
+    .work {
+      width: 100%; text-align: left; color: inherit; font: inherit; cursor: pointer;
+      border: 1px solid rgba(243,234,216,0.12); background: #161218; padding: 8px 9px;
+      min-height: 44px;
+    }
+    .work:hover, .work[aria-expanded="true"] { border-color: #9a7540; }
+    .work .t { display: block; font-family: var(--title); font-size: 0.98rem; line-height: 1.15; }
+    .work .m { display: block; margin-top: 3px; color: var(--frost); font-size: 0.78rem; }
+    .work.faded { opacity: 0.38; }
+    .work.portal-node { border-style: dashed; border-color: #9ad0b0; background: #101816; }
+    tr.gap td, tr.gap th { background: #0c0b0e; color: var(--frost); font-size: 0.82rem; }
+    .legend { display: flex; flex-wrap: wrap; gap: 10px 16px; margin-top: 12px; color: var(--frost); font-size: 0.9rem; }
+    .detail { margin-top: 14px; padding: 14px 16px; border: 1px solid var(--line); background: #121014; }
+    .detail h2 { font-family: var(--display); font-size: 1.7rem; font-weight: 600; }
+    .detail p { margin-top: 6px; color: var(--soft); max-width: 75ch; }
+    .portal {
+      display: block; margin-top: 12px; padding: 12px 14px; max-width: 52ch;
+      border: 1px dashed #9ad0b0; background: #101816; color: var(--cream); text-decoration: none;
+    }
+    .portal strong { display: block; color: #9ad0b0; }
+    .portal span { display: block; margin-top: 4px; color: var(--frost); font-size: 0.92rem; }
+    footer { margin-top: 22px; color: var(--frost); font-size: 0.88rem; max-width: 78ch; }
+    .path { margin-top: 18px; padding: 14px 16px; border: 1px solid var(--line); background: #121014; }
+    .path h2 { font-family: var(--display); font-size: 1.7rem; font-weight: 600; }
+    .path p { margin-top: 6px; color: var(--soft); max-width: 75ch; }
+    .path ol { margin: 10px 0 0 1.2rem; color: var(--cream); }
+    .path li { margin: 4px 0; }
+    .path button { background: none; border: 0; color: var(--amber); font: inherit; cursor: pointer; padding: 0; }
+    .path button:hover { text-decoration: underline; }
+    .tools { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+    .tools label { display: flex; flex: 1 1 16rem; flex-direction: column; gap: 4px; min-width: min(100%, 16rem); color: var(--frost); font-size: 0.86rem; }
+    .tools input, .tools select {
+      width: 100%; min-width: 0; min-height: 44px; padding: 8px 10px; color: var(--cream); background: #161218;
+      border: 1px solid rgba(243,234,216,0.18); font: inherit;
+    }
+    .work.match { border-color: var(--amber); outline: 1px solid var(--amber); }
+    #busca-estado { min-height: 1.2em; }
+    .medium { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 4px; }
+    a.medium-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-family: var(--title);
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      color: var(--frost);
+      border: 1px solid rgba(243, 234, 216, 0.16);
+      padding: 8px 14px;
+    }
+    a.medium-link[aria-current="page"] { color: #08070a; background: var(--amber); border-color: var(--amber); }
+    @media (max-width: 52em) {
+      .scroller { max-height: min(70vh, 680px); max-height: min(70dvh, 680px); }
+    }
+    @media (max-width: 40em) {
+      tbody th, thead th.year { width: 4.4rem; min-width: 4.4rem; padding: 8px 6px; }
+      td { min-width: 9.25rem; padding-left: 12px; }
+      .detail, .path, .portal { max-width: none; }
+      .path { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="index.html">Universos</a>
+    <h1>Cómics <em>Marvel</em></h1>
+    <div class="medium" role="group" aria-label="Cine o cómics">
+      <a class="medium-link" href="cine.html">Cine</a>
+      <a class="medium-link" href="comics.html" aria-current="page">Cómics</a>
+    </div>
+    <p class="lead">
+      El papel tiene su propio multiverso. El eje vertical es el año de publicación.
+      Cada columna es una Tierra. Si dos cómics caen en la misma fila, salieron en paralelo.
+    </p>
+    <p class="hint" id="hint">El mapa reúne las series, los eventos y los arcos publicados. Cada ficha es una obra: una serie larga aparece como serie y, cuando importa, con sus arcos. Abajo eliges qué quieres leer y ves ese orden. Las ramas unen continuaciones de la misma Tierra. El cuadro discontinuo lleva a otra área.</p>
+    <div class="tools">
+      <label>Buscar en el mapa
+        <input id="buscar" type="search" placeholder="Título, por ejemplo Time Runs Out" />
+      </label>
+      <label>Orden de lectura
+        <select id="camino"></select>
+      </label>
+    </div>
+    <p class="hint" id="busca-estado" aria-live="polite"></p>
+    <p class="hint">Desplaza el mapa hacia el lado para ver las otras Tierras. Baja para avanzar en los años de publicación.</p>
+
+    <div class="scroller" tabindex="0" aria-label="Mapa de cómics por año y universo">
+      <div class="stage" id="stage">
+        <svg class="tree" id="tree" aria-hidden="true"></svg>
+        <table id="mapa">
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="legend" aria-hidden="true">
+      <span>Rama = misma Tierra</span>
+      <span>Filamento = cruce entre Tierras</span>
+      <span>Fila teñida = ese año publicó obras en paralelo</span>
+      <span>Cuadro discontinuo = lleva a otra área</span>
+    </div>
+
+    <aside class="detail" id="detail" aria-live="polite">
+      <h2>Elige un cómic</h2>
+      <p>Al pulsar un título se lee de qué trata y se iluminan sus ramas.</p>
+    </aside>
+
+    <section class="path" aria-labelledby="path-title">
+      <h2 id="path-title">Orden de lectura</h2>
+      <p id="path-lead">Elige arriba qué quieres entender.</p>
+      <ol id="reading-path"></ol>
+    </section>
+
+    <footer>
+      Los años son de publicación. En los cómics el tiempo interno de Tierra-616 se desliza, así que no coincide con el calendario del cine.
+      Para entender el final de los Vengadores, sigue la rama desde Avengers #1 hasta Time Runs Out y Secret Wars (2015).
+      Marvel ha publicado decenas de miles de números. El mapa junta las obras: series, eventos y arcos.
+      Hay columnas para líneas que no giran en torno a los Vengadores: Marvel Zombies y sus otras Tierras, Deadpool Corps, Deadpool mata el universo, Earth X, 1602, Squadron Supreme, Supreme Power, Future Imperfect, Age of Revelation y Exiles.
+      JLA/Avengers no pertenece solo a Marvel: su cuadro lleva al área DC.
+    </footer>
+  </div>
+
+  <script src="comics-data.js"></script>
+  <script>
+    works.forEach((w, i) => { w.id = "c" + i; });
+    const years = [...new Set(works.map((w) => w.year))].sort((a, b) => a - b);
+    let selectedId = null;
+    let pathKey = "vengadores";
+
+    function byTitle(title) { return works.find((w) => w.title === title); }
+
+    function kindLabel(w, u) {
+      if (w.portal) return "Cruce a DC";
+      const kind = w.kind === "serie" ? "Serie" : w.kind === "evento" ? "Evento" : w.kind === "arco" ? "Arco" : u.sub;
+      return kind + " · " + u.sub;
+    }
+
+    function render() {
+      const thead = document.querySelector("#mapa thead");
+      const tbody = document.querySelector("#mapa tbody");
+      thead.innerHTML = `<tr><th class="year">Año</th>${universes.map((u) => `<th><span class="u-name" style="color:${u.color}">${u.name}</span><span class="u-sub">${u.sub}</span></th>`).join("")}</tr>`;
+      let html = "";
+      let prev = null;
+      years.forEach((year) => {
+        if (prev !== null && year - prev > 3) {
+          html += `<tr class="gap"><th>···</th><td colspan="${universes.length}">Salto de ${year - prev} años</td></tr>`;
+        }
+        prev = year;
+        const row = works.filter((w) => w.year === year);
+        const parallel = new Set(row.map((w) => w.u)).size > 1 || row.length > 1;
+        html += `<tr class="${parallel ? "parallel" : ""}"><th><span class="yr">${year}</span></th>${universes.map((u) => {
+          const cell = row.filter((w) => w.u === u.id);
+          if (!cell.length) return "<td></td>";
+          return `<td><div class="stack">${cell.map((w) => `<button class="work${w.portal ? " portal-node" : ""}" type="button" data-id="${w.id}" data-title="${w.title.replace(/"/g, "&quot;")}" aria-expanded="false"><span class="t">${w.title}</span><span class="m">${kindLabel(w, u)}</span></button>`).join("")}</div></td>`;
+        }).join("")}</tr>`;
+      });
+      tbody.innerHTML = html;
+      document.getElementById("hint").textContent = works.length + " obras en el mapa: series, eventos y arcos. Cada ficha es una obra. Abajo eliges qué quieres leer y ves ese orden. Las ramas unen continuaciones de la misma Tierra. El cuadro discontinuo lleva a otra área.";
+      requestAnimationFrame(draw);
+    }
+
+    function box(id) {
+      const el = document.querySelector(`.work[data-id="${id}"]`);
+      const stage = document.getElementById("stage").getBoundingClientRect();
+      if (!el) return null;
+      const a = el.getBoundingClientRect();
+      return {
+        left: a.left - stage.left,
+        right: a.right - stage.left,
+        top: a.top - stage.top,
+        cy: a.top - stage.top + a.height / 2,
+        cx: a.left - stage.left + a.width / 2
+      };
+    }
+
+    function laneAbove(target) {
+      const stage = document.getElementById("stage").getBoundingClientRect();
+      const tops = [...document.querySelectorAll(".work")]
+        .map((el) => el.getBoundingClientRect())
+        .filter((r) => Math.abs((r.top - stage.top + r.height / 2) - target.cy) < 28)
+        .map((r) => r.top - stage.top);
+      return Math.min(target.top, ...tops) - 8;
+    }
+
+    function pathFor(a, b, kind, same) {
+      if (same && kind !== "cruce") {
+        const spine = Math.min(a.left, b.left) - 12;
+        return `M ${a.left} ${a.cy} C ${spine} ${a.cy}, ${spine} ${b.cy}, ${b.left} ${b.cy}`;
+      }
+      const left = b.cx < a.cx;
+      const leave = left ? a.left : a.right;
+      const arrive = left ? b.right : b.left;
+      const srcGutter = left ? a.left - 16 : a.right + 16;
+      const dstGutter = left ? b.right + 16 : b.left - 16;
+      const lane = laneAbove(b);
+      return `M ${leave} ${a.cy} L ${srcGutter} ${a.cy} L ${srcGutter} ${lane} L ${dstGutter} ${lane} L ${dstGutter} ${b.cy} L ${arrive} ${b.cy}`;
+    }
+
+    function related(id) {
+      const ids = new Set([id]);
+      links.forEach(([from, to]) => {
+        const a = byTitle(from), b = byTitle(to);
+        if (!a || !b) return;
+        if (a.id === id) ids.add(b.id);
+        if (b.id === id) ids.add(a.id);
+      });
+      return ids;
+    }
+
+    function draw() {
+      const svg = document.getElementById("tree");
+      const stage = document.getElementById("stage");
+      const w = stage.scrollWidth, h = stage.scrollHeight;
+      svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+      svg.setAttribute("width", w);
+      svg.setAttribute("height", h);
+      const hot = selectedId ? related(selectedId) : null;
+      svg.innerHTML = links.map(([fromT, toT, kind]) => {
+        const from = byTitle(fromT), to = byTitle(toT);
+        if (!from || !to) return "";
+        const a = box(from.id), b = box(to.id);
+        if (!a || !b) return "";
+        const color = kind === "cruce" ? "#f6e7c1" : universes.find((u) => u.id === from.u).color;
+        const on = hot && (from.id === selectedId || to.id === selectedId);
+        const state = hot ? (on ? " hot" : " dim") : "";
+        const kindClass = kind === "cruce" ? " cruce" : "";
+        const d = pathFor(a, b, kind, from.u === to.u);
+        return `<path class="halo${kindClass}${state}" d="${d}" stroke="${color}"></path><path class="core${kindClass}${state}" d="${d}" stroke="${color}"></path>`;
+      }).join("");
+      document.querySelectorAll(".work").forEach((btn) => {
+        btn.classList.toggle("faded", Boolean(hot) && !hot.has(btn.dataset.id));
+      });
+    }
+
+    function fillPathSelect() {
+      const select = document.getElementById("camino");
+      select.innerHTML = Object.entries(readingPaths).map(([key, path]) => `<option value="${key}">${path.name}</option>`).join("");
+      select.value = pathKey;
+    }
+
+    function renderPath() {
+      const path = readingPaths[pathKey];
+      document.getElementById("path-title").textContent = "Orden de lectura: " + path.name;
+      document.getElementById("path-lead").textContent = path.lead;
+      document.getElementById("reading-path").innerHTML = path.titles.map((title) => {
+        const w = byTitle(title);
+        if (!w) return "";
+        return `<li><button type="button" data-title="${title}">${title}</button> · ${w.year}</li>`;
+      }).join("");
+    }
+
+    function show(title) {
+      const w = byTitle(title);
+      if (!w) return;
+      selectedId = w.id;
+      const u = universes.find((x) => x.id === w.u);
+      const prev = links.filter((l) => l[1] === title).map((l) => l[0]);
+      const next = links.filter((l) => l[0] === title).map((l) => l[1]);
+      document.querySelectorAll(".work").forEach((btn) => btn.setAttribute("aria-expanded", btn.dataset.title === title ? "true" : "false"));
+      const portal = w.portal ? `<a class="portal" href="dc.html"><strong>Ir al área DC</strong><span>${w.title} cruza hacia el universo DC.</span></a>` : "";
+      const kind = w.kind ? w.kind + " · " : "";
+      document.getElementById("detail").innerHTML = `<h2>${w.title}</h2><p>${w.year} · ${kind}${u.name}. ${w.text}${prev.length ? " Viene de: " + prev.join(", ") + "." : ""}${next.length ? " Sigue hacia: " + next.join(", ") + "." : ""}</p>${portal}`;
+      draw();
+    }
+
+    function fold(text) {
+      return text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
+    }
+
+    function revealCard(card) {
+      const scroller = document.querySelector(".scroller");
+      if (!card || !scroller) return;
+      const head = scroller.querySelector("thead");
+      const headH = head ? head.getBoundingClientRect().height : 0;
+      const box = card.getBoundingClientRect();
+      const frame = scroller.getBoundingClientRect();
+      scroller.scrollTop += box.top - frame.top - headH - 12;
+      scroller.scrollLeft += box.left - frame.left - 12;
+      card.scrollIntoView({ block: "center", inline: "center" });
+    }
+
+    function goToMapStart() {
+      const scroller = document.querySelector(".scroller");
+      if (!scroller) return;
+      scroller.scrollTop = 0;
+      scroller.scrollLeft = 0;
+      scroller.scrollIntoView({ block: "start" });
+    }
+
+    function jumpTo(title) {
+      show(title);
+      const card = [...document.querySelectorAll(".work")].find((el) => el.dataset.title === title);
+      revealCard(card);
+    }
+
+    function searchMap(query) {
+      const q = fold(query.trim());
+      const cards = [...document.querySelectorAll(".work")];
+      const status = document.getElementById("busca-estado");
+      cards.forEach((btn) => btn.classList.toggle("match", Boolean(q) && fold(btn.dataset.title).includes(q)));
+      if (!q) {
+        status.textContent = "";
+        goToMapStart();
+        return;
+      }
+      const matches = cards.filter((btn) => fold(btn.dataset.title).includes(q));
+      if (!matches.length) {
+        status.textContent = "No hay coincidencias en el mapa.";
+        return;
+      }
+      show(matches[0].dataset.title);
+      revealCard(matches[0]);
+      status.textContent = matches.length === 1
+        ? "1 coincidencia. El mapa llegó a ese título."
+        : matches.length + " coincidencias. El mapa llegó a la primera.";
+    }
+
+    document.getElementById("mapa").addEventListener("click", (e) => {
+      const btn = e.target.closest(".work");
+      if (btn) show(btn.dataset.title);
+    });
+    document.getElementById("reading-path").addEventListener("click", (e) => {
+      const btn = e.target.closest("button");
+      if (btn) jumpTo(btn.dataset.title);
+    });
+    document.getElementById("camino").addEventListener("change", (e) => {
+      pathKey = e.target.value;
+      renderPath();
+      const first = readingPaths[pathKey].titles[0];
+      document.getElementById("busca-estado").textContent = "Inicio del orden de lectura: " + first + ".";
+      jumpTo(first);
+    });
+    document.getElementById("buscar").addEventListener("input", (e) => searchMap(e.target.value));
+    window.addEventListener("resize", () => requestAnimationFrame(draw));
+    fillPathSelect();
+    render();
+    renderPath();
+  </script>
+</body>
+</html>

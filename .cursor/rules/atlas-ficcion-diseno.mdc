@@ -1,0 +1,38 @@
+---
+description: El atlas de ficción no tiene límite de estética. La estética buscada sale de lo que pidió el usuario, no del aspecto actual.
+globs: "**/*.{html,css,js,md}"
+alwaysApply: false
+---
+
+# Atlas de ficción: sin límite de estética
+
+Esta página pasará por un proyecto especializado en diseño frontend. No hay limitación de estética.
+
+- Paleta, tipografía, texturas, densidad, motion y el aspecto actual del atlas son provisionales. Se pueden reemplazar por completo.
+- No conservar el look de cabina oscura, ámbar y crema, ni Cormorant, Oswald o Source Sans 3, solo porque ya están en el código.
+- Un rediseño no tiene que parecerse a las pantallas actuales. Tiene que cumplir la intención que pidió el usuario.
+
+## Estética que pidió el usuario
+
+Estas frases son la referencia. Lo visual que no está aquí no es un requisito.
+
+1. «una imagen en html con mucha estética» que muestre la línea de películas del universo Marvel.
+2. Las películas en paralelo en el eje Y, y los universos distintos en el eje X.
+3. Las conexiones entre películas «como si fuera el árbol de la vida de marvel».
+4. Las líneas deben parecerse «a la estética del árbol del multiverso». Una línea no puede cruzar ni unir títulos que no tienen que ver.
+5. Varias áreas de ficción, con contenido legible, no solo películas. Si un título conecta con otra área, un cuadro distinto lleva allí.
+6. Los cómics tienen su propio mapa de universos: cine y cómics se recorren por separado.
+7. Todos los cómics van en el mapa. Abajo, el orden de lectura cambia según lo que se busque.
+8. Al entrar se elige el universo: Marvel, DC o Dark Horse. Dentro, se muestra el mapa de cine, y un botón cambia a cómics.
+
+## Qué sí debe seguir leyéndose
+
+El rediseño puede cambiar la forma, no el sentido de estas lecturas:
+
+- El mapa se lee como un árbol del multiverso: ramas reales, sin enlaces falsos.
+- Historias en paralelo se alinean. Universos distintos quedan en columnas distintas.
+- El cuadro que cruza de área se distingue del resto de fichas.
+- Cine y cómics no comparten el mismo mapa.
+- El orden de lectura depende de lo que la persona quiera seguir.
+
+La explicación completa está en `ESTETICA.md`.

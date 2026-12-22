@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Atlas de ficción</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --void: #08070a;
+      --cream: #f3ead8;
+      --soft: #d9cbb3;
+      --frost: #b7c3ce;
+      --amber: #e2b56a;
+      --line: rgba(226, 181, 106, 0.22);
+      --display: "Cormorant Garamond", "Times New Roman", serif;
+      --sans: "Source Sans 3", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { overflow-x: clip; }
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: clip;
+      background:
+        radial-gradient(1000px 520px at 50% -10%, rgba(226, 181, 106, 0.12), transparent 55%),
+        var(--void);
+      color: var(--cream);
+      font-family: var(--sans);
+      line-height: 1.5;
+    }
+    ::selection { background: var(--amber); color: var(--void); }
+    :focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
+    .wrap { width: min(980px, 100%); margin: 0 auto; padding: max(28px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(56px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
+    @media (min-width: 48em) {
+      .wrap { padding-top: max(48px, env(safe-area-inset-top)); padding-bottom: max(72px, env(safe-area-inset-bottom)); }
+    }
+    @media (max-width: 40em) {
+      a.area { padding: 18px 16px 16px; }
+      .area h2 { font-size: 1.7rem; }
+    }
+    h1 {
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: clamp(2.6rem, 7vw, 5rem);
+      line-height: 0.92;
+      letter-spacing: -0.02em;
+    }
+    h1 em { font-style: italic; color: var(--amber); font-weight: 500; }
+    .lead { margin-top: 16px; max-width: 62ch; color: var(--soft); }
+    .areas { display: grid; gap: 14px; margin-top: 32px; }
+    a.area {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      padding: 22px 22px 20px;
+      border: 1px solid var(--line);
+      background: #121014;
+    }
+    a.area:hover { border-color: var(--amber); }
+    .area h2 {
+      font-family: var(--display);
+      font-size: 2rem;
+      font-weight: 600;
+      line-height: 1;
+    }
+    .area p { margin-top: 8px; color: var(--frost); max-width: 68ch; }
+    .area .go { display: inline-block; margin-top: 12px; color: var(--amber); }
+    footer { margin-top: 28px; color: var(--frost); font-size: 0.92rem; max-width: 68ch; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <h1>Elige un <em>universo</em></h1>
+    <p class="lead">
+      Al entrar verás el mapa de cine. Dentro del universo, un botón cambia el mapa a cómics.
+    </p>
+    <section class="areas" aria-label="Universos">
+      <a class="area" href="cine.html">
+        <h2>Marvel</h2>
+        <p>Películas y series por año y Tierra. El mismo universo, en cómics, se abre con el botón.</p>
+        <span class="go">Entrar a Marvel</span>
+      </a>
+      <a class="area" href="dc.html">
+        <h2>DC</h2>
+        <p>El universo DC se abre en su mapa de cine. El botón cambia a cómics.</p>
+        <span class="go">Entrar a DC</span>
+      </a>
+      <a class="area" href="darkhorse.html">
+        <h2>Dark Horse</h2>
+        <p>El universo Dark Horse se abre en su mapa de cine. El botón cambia a cómics.</p>
+        <span class="go">Entrar a Dark Horse</span>
+      </a>
+    </section>
+    <footer>
+      Cada universo tiene su mapa de cine y su mapa de cómics. Si un título cruza a otro universo, un cuadro distinto lleva allí.
+    </footer>
+  </main>
+</body>
+</html>
